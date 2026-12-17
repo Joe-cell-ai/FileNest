@@ -24,6 +24,9 @@ android {
 
     buildTypes {
         release {
+            // Use the automatically generated Android debug keystore for installable CI test builds.
+            // Replace with a private upload/release keystore before publishing to Google Play.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
