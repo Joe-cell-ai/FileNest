@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.CheckBoxOutlineBlank
 import androidx.compose.material.icons.rounded.Compress
@@ -236,7 +235,6 @@ fun MoreOptionsButton() {
                                 CopyTask(selectedFiles, deleteSourceFiles = false)
                             )
                             filesTab.unselectAllFiles()
-                            filesTab.toggleTasksPanel(true)
                             showOptionsMenu = false
                         },
                         leadingIcon = {
@@ -251,7 +249,6 @@ fun MoreOptionsButton() {
                                 CopyTask(selectedFiles, deleteSourceFiles = true)
                             )
                             filesTab.unselectAllFiles()
-                            filesTab.toggleTasksPanel(true)
                             showOptionsMenu = false
                         },
                         leadingIcon = {
