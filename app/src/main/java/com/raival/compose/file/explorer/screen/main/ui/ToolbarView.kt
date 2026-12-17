@@ -283,17 +283,6 @@ fun MoreOptionsButton() {
                     )
 
                     DropdownMenuItem(
-                        text = { Text("Get info") },
-                        onClick = {
-                            filesTab.toggleFilePropertiesDialog(true)
-                            showOptionsMenu = false
-                        },
-                        leadingIcon = {
-                            Icon(imageVector = Icons.Rounded.Info, contentDescription = null)
-                        }
-                    )
-
-                    DropdownMenuItem(
                         text = { Text("Delete") },
                         onClick = {
                             filesTab.toggleDeleteConfirmationDialog(true)
@@ -308,6 +297,17 @@ fun MoreOptionsButton() {
                         }
                     )
                 }
+
+                DropdownMenuItem(
+                    text = { Text("Get info") },
+                    onClick = {
+                        filesTab.toggleFilePropertiesDialog(true)
+                        showOptionsMenu = false
+                    },
+                    leadingIcon = {
+                        Icon(imageVector = Icons.Rounded.Info, contentDescription = null)
+                    }
+                )
 
                 HorizontalDivider()
 
