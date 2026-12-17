@@ -70,7 +70,6 @@ import com.raival.compose.file.explorer.screen.main.tab.files.holder.LocalFileHo
 import com.raival.compose.file.explorer.screen.main.tab.files.holder.StorageDevice
 import com.raival.compose.file.explorer.screen.main.tab.files.holder.VirtualFileHolder
 import com.raival.compose.file.explorer.screen.main.tab.files.holder.VirtualFileHolder.Companion.BOOKMARKS
-import com.raival.compose.file.explorer.screen.main.tab.files.holder.VirtualFileHolder.Companion.RECENT
 import com.raival.compose.file.explorer.screen.main.tab.files.provider.StorageProvider
 import com.raival.compose.file.explorer.screen.main.tab.files.ui.FileContentIcon
 import com.raival.compose.file.explorer.screen.main.tab.home.HomeTab
@@ -165,9 +164,6 @@ fun ColumnScope.HomeTabContentView(tab: HomeTab) {
     ) {
         enabledSections.forEach { section ->
             when (section.type) {
-                HomeSectionType.RECENT_FILES -> HomeDashboardCard {
-                    RecentFilesSection(tab = tab, mainActivityManager = mainActivityManager)
-                }
                 HomeSectionType.CATEGORIES -> HomeDashboardCard {
                     CategoriesSection(tab = tab)
                 }
@@ -342,133 +338,6 @@ fun PinnedFilesSection(
                 }
                 if (index != tab.pinnedFiles.lastIndex) HorizontalDivider(thickness = 0.5.dp)
             }
-        }
-    }
-}
-
-@Composable
-private fun RecentFilesSection(
-    tab: HomeTab,
-    mainActivityManager: MainActivityManager
-) {
-    val context = LocalContext.current
-
-    // Recent files
-    Text(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp)
-            .padding(top = 12.dp),
-        text = stringResource(R.string.recent_files),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-    )
-
-    if (tab.recentFiles.isEmpty()) {
-        Text(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(140.dp)
-                .padding(horizontal = 12.dp, vertical = 12.dp)
-                .clickable {
-                    mainActivityManager.replaceCurrentTabWith(
-                        FilesTab(VirtualFileHolder(RECENT))
-                    )
-                },
-            text = stringResource(R.string.no_recent_files),
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center
-        )
-    } else {
-        LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(140.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            item { Space(6.dp) }
-
-            items(tab.recentFiles, key = { it.path }) {
-                Column(
-                    modifier = Modifier
-                        .size(110.dp, 140.dp)
-                        .padding(horizontal = 6.dp)
-                        .background(
-                            shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.surfaceContainerLow
-                        )
-                        .border(
-                            width = 0.5.dp,
-                            color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                        .clip(RoundedCornerShape(16.dp))
-                        .combinedClickable(
-                            onClick = {
-                                it.file.open(
-                                    context = context,
-                                    anonymous = false,
-                                    skipSupportedExtensions = !globalClass.preferencesManager.useBuiltInViewer,
-                                    customMimeType = null
-                                )
-                            },
-                            onLongClick = {
-                                mainActivityManager.replaceCurrentTabWith(
-                                    FilesTab(it.file)
-                                )
-                            }
-                        )
-                ) {
-                    var useCoil by remember(it.file.uid) {
-                        mutableStateOf(canUseCoil(it.file))
-                    }
-
-                    Box(modifier = Modifier.weight(2f)) {
-                        if (useCoil) {
-                            AsyncImage(
-                                modifier = Modifier.fillMaxSize(),
-                                model = ImageRequest
-                                    .Builder(globalClass)
-                                    .data(it.file)
-                                    .build(),
-                                filterQuality = FilterQuality.Low,
-                                contentScale = ContentScale.Crop,
-                                contentDescription = null,
-                                onError = { useCoil = false }
-                            )
-                        } else {
-                            FileContentIcon(it.file)
-                        }
-                    }
-                    Box(modifier = Modifier
-                        .weight(1.2f)
-                        .padding(6.dp)
-                    ) {
-                        Text(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            text = it.name,
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            softWrap = true
-                        )
-                    }
-                }
-            }
-            item {
-                TextButton(
-                    onClick = {
-                        mainActivityManager.replaceCurrentTabWith(
-                            FilesTab(VirtualFileHolder(RECENT))
-                        )
-                    }
-                ) {
-                    Text(text = stringResource(R.string.more))
-                }
-            }
-
-            item { Space(6.dp) }
         }
     }
 }
