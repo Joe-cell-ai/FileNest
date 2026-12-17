@@ -164,6 +164,7 @@ fun ColumnScope.HomeTabContentView(tab: HomeTab) {
     ) {
         enabledSections.forEach { section ->
             when (section.type) {
+                HomeSectionType.RECENT_FILES -> Unit
                 HomeSectionType.CATEGORIES -> HomeDashboardCard {
                     CategoriesSection(tab = tab)
                 }
