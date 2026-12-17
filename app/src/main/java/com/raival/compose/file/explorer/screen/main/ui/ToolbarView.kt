@@ -367,7 +367,7 @@ fun MoreOptionsButton() {
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Rounded.AutoAwesomeMotion,
+                        imageVector = Icons.Rounded.EditAttributes,
                         contentDescription = null
                     )
                 }
