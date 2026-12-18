@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Sort
@@ -51,6 +52,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.raival.compose.file.explorer.App.Companion.globalClass
 import com.raival.compose.file.explorer.R
@@ -76,7 +78,8 @@ fun Toolbar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color = MaterialTheme.colorScheme.surfaceContainer),
+            .background(color = MaterialTheme.colorScheme.surfaceContainer)
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box {
@@ -99,18 +102,18 @@ fun Toolbar(
         ) {
             Text(
                 text = title,
-                fontSize = 17.sp,
+                fontSize = 22.sp,
                 maxLines = 1,
-                lineHeight = 20.sp,
+                lineHeight = 26.sp,
                 overflow = TextOverflow.Ellipsis
             )
             AnimatedVisibility(visible = subtitle.isNotEmpty()) {
                 Text(
                     modifier = Modifier.alpha(0.7f),
                     text = subtitle,
-                    fontSize = 10.sp,
+                    fontSize = 13.sp,
                     maxLines = 1,
-                    lineHeight = 16.sp,
+                    lineHeight = 18.sp,
                     overflow = TextOverflow.Ellipsis
                 )
             }
