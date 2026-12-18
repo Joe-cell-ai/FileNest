@@ -14,6 +14,10 @@ data class CompressTaskParameters(
     val destPath: String
 ) : TaskParameters
 
+data class ExtractZipTaskParameters(
+    val destination: com.raival.compose.file.explorer.screen.main.tab.files.holder.LocalFileHolder
+) : TaskParameters
+
 data class RenameTaskParameters(
     val newName: String,
     val toFind: String,
