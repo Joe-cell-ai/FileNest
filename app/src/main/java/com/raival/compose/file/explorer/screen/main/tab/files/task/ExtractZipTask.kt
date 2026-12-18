@@ -25,7 +25,7 @@ class ExtractZipTask(
         TaskMetadata(
             id = id,
             creationTime = time,
-            title = globalClass.getString(R.string.extract_zip),
+            title = globalClass.getString(R.string.extract),
             subtitle = globalClass.getString(R.string.task_subtitle, 1),
             displayDetails = archive.displayName,
             fullDetails = archive.displayName + "\n\n" + time,
@@ -188,7 +188,7 @@ class ExtractZipTask(
         progressMonitor.apply {
             status = TaskStatus.FAILED
             summary = message
-            processName = globalClass.getString(R.string.failed)
+            processName = globalClass.getString(R.string.task_failed)
         }
     }
 
@@ -196,7 +196,7 @@ class ExtractZipTask(
         progressMonitor.apply {
             status = TaskStatus.PAUSED
             summary = globalClass.getString(R.string.task_aborted)
-            processName = globalClass.getString(R.string.paused)
+            processName = globalClass.getString(R.string.task_paused)
         }
     }
 
