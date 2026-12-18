@@ -102,12 +102,16 @@ class ExtractZipTask(
                         processName = globalClass.getString(R.string.extracting)
                     }
 
+                    val extractionRoot = createUniqueDirectory(
+                        destination,
+                        archive.file.nameWithoutExtension.ifBlank { "Extracted" }
+                    )
                     var totalBytes = 0L
                     headers.forEachIndexed { index, header ->
                         if (aborted) throw ExtractionCancelledException()
                         val segments = validatedEntrySegments(header.fileName)
-                        val target = resolveSafeTarget(destination, segments, header.isDirectory)
-                        ensureDirectories(destination, target.parentFile ?: destination)
+                        val target = resolveSafeTarget(extractionRoot, segments, header.isDirectory)
+                        ensureDirectories(extractionRoot, target.parentFile ?: extractionRoot)
 
                         if (header.isDirectory) {
                             if (!target.exists()) {
@@ -139,7 +143,6 @@ class ExtractZipTask(
                                         val count = input.read(buffer)
                                         if (count < 0) break
                                         copied += count
-                                        totalBytes += 0L
                                         if (copied > MAX_ENTRY_BYTES) error("ZIP entry exceeds the extraction size limit")
                                         stream.write(buffer, 0, count)
                                     }
@@ -246,6 +249,20 @@ class ExtractZipTask(
             if (!it.mkdir()) error("Cannot create folder: ${it.name}")
             createdDirectories.add(it)
         }
+    }
+
+    private fun createUniqueDirectory(parent: File, requestedName: String): File {
+        val baseName = requestedName.trim().ifBlank { "Extracted" }
+        var index = 0
+        var candidate: File
+        do {
+            val suffix = if (index == 0) emptyString else " ($index)"
+            candidate = File(parent, baseName + suffix)
+            index++
+        } while (candidate.exists())
+        if (!candidate.mkdir()) error("Cannot create extraction folder: ${candidate.name}")
+        createdDirectories.add(candidate)
+        return candidate
     }
 
     private fun createNonOverwritingFile(requested: File): File {
