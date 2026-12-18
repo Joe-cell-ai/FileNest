@@ -13,6 +13,10 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.CheckBoxOutlineBlank
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AddTask
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.CreateNewFolder
@@ -60,6 +64,9 @@ import com.raival.compose.file.explorer.screen.main.tab.files.task.CompressTask
 import com.raival.compose.file.explorer.screen.main.tab.files.task.CopyTask
 import com.raival.compose.file.explorer.screen.main.tab.home.HomeTab
 import com.raival.compose.file.explorer.screen.preferences.PreferencesActivity
+
+@Composable
+private fun activeFilesTab(): FilesTab? = globalClass.mainActivityManager.getActiveTab() as? FilesTab
 
 @Composable
 fun Toolbar(
@@ -110,6 +117,11 @@ fun Toolbar(
                 )
             }
         }
+        if (activeFilesTab() != null) {
+            IconButton(onClick = { activeFilesTab()?.toggleSearchPenal(true) }) {
+                Icon(imageVector = Icons.Rounded.Search, contentDescription = stringResource(R.string.search))
+            }
+        }
         MoreOptionsButton()
     }
 }
@@ -154,6 +166,35 @@ fun MoreOptionsButton() {
             }
 
             if (filesTab != null) {
+                DropdownMenuItem(
+                    text = { Text(text = stringResource(R.string.task)) },
+                    onClick = {
+                        filesTab.toggleTasksPanel(true)
+                        showOptionsMenu = false
+                    },
+                    leadingIcon = { Icon(imageVector = Icons.Rounded.AddTask, contentDescription = null) }
+                )
+
+                if (filesTab.activeFolder.canAddNewContent) {
+                    DropdownMenuItem(
+                        text = { Text(text = stringResource(R.string.create)) },
+                        onClick = {
+                            filesTab.toggleCreateNewFileDialog(true)
+                            showOptionsMenu = false
+                        },
+                        leadingIcon = { Icon(imageVector = Icons.Rounded.Add, contentDescription = null) }
+                    )
+                }
+
+                DropdownMenuItem(
+                    text = { Text(text = stringResource(R.string.bookmarks)) },
+                    onClick = {
+                        filesTab.toggleBookmarksDialog(true)
+                        showOptionsMenu = false
+                    },
+                    leadingIcon = { Icon(imageVector = Icons.Rounded.Bookmark, contentDescription = null) }
+                )
+
                 DropdownMenuItem(
                     text = { Text("New window") },
                     onClick = {
