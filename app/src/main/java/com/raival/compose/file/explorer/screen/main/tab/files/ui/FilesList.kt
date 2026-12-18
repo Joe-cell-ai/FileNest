@@ -278,13 +278,13 @@ private fun ColumnFileItem(
     Column(
         Modifier
             .fillMaxWidth()
+            .padding(horizontal = 10.dp, vertical = 6.dp)
+            .clip(RoundedCornerShape(24.dp))
             .background(
-                color = if (isSelectedItem) {
-                    selectionHighlightColor
-                } else if (tab.highlightedFiles.contains(currentItemPath)) {
-                    highlightColor
-                } else {
-                    Color.Unspecified
+                color = when {
+                    isSelectedItem -> selectionHighlightColor
+                    tab.highlightedFiles.contains(currentItemPath) -> highlightColor
+                    else -> colorScheme.surface
                 }
             )
             .combinedClickable(
@@ -307,21 +307,21 @@ private fun ColumnFileItem(
         Space(size = getFileListSpace(tab.activeFolder).dp)
 
         Row(
-            Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             FileIcon(
                 item = item,
-                size = getFileListIconSize(tab.activeFolder).dp,
+                size = 48.dp,
                 viewConfigs = viewConfigs,
                 onClick = { toggleSelection() },
                 onLongClick = { handleLongClick(tab, currentItemPath, item, index) }
             )
 
-            Space(size = 8.dp)
+            Space(size = 14.dp)
 
             Column(Modifier.weight(1f)) {
-                val fontSize = getFileListFontSize(tab.activeFolder)
+                val fontSize = 20
 
                 Text(
                     text = item.displayName,
@@ -345,12 +345,7 @@ private fun ColumnFileItem(
             }
         }
 
-        Space(size = getFileListSpace(tab.activeFolder).dp)
-
-        HorizontalDivider(
-            modifier = Modifier.padding(start = 56.dp),
-            thickness = 0.5.dp
-        )
+        Space(size = 2.dp)
     }
 }
 
@@ -598,7 +593,7 @@ private fun FileDetails(
     Text(
         modifier = Modifier.alpha(0.7f),
         text = details,
-        fontSize = (fontSize - 4).sp,
+        fontSize = 15.sp,
         maxLines = 1,
         lineHeight = (fontSize + 2).sp,
         overflow = TextOverflow.Ellipsis,
