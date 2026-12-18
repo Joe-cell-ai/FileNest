@@ -106,6 +106,7 @@ class ExtractZipTask(
                         destination,
                         archive.file.nameWithoutExtension.ifBlank { "Extracted" }
                     )
+                    if (headers.size > MAX_ENTRIES) error("ZIP archive contains too many entries")
                     var totalBytes = 0L
                     headers.forEachIndexed { index, header ->
                         if (aborted) throw ExtractionCancelledException()
@@ -123,9 +124,6 @@ class ExtractZipTask(
                         } else {
                             val entrySize = header.uncompressedSize
                             if (entrySize > MAX_ENTRY_BYTES) error("ZIP entry exceeds the extraction size limit")
-                            totalBytes += entrySize
-                            if (totalBytes > MAX_TOTAL_BYTES) error("ZIP archive exceeds the extraction size limit")
-
                             val output = createNonOverwritingFile(target)
                             createdFiles.add(output)
                             progressMonitor.apply {
@@ -143,7 +141,9 @@ class ExtractZipTask(
                                         val count = input.read(buffer)
                                         if (count < 0) break
                                         copied += count
+                                        totalBytes += count
                                         if (copied > MAX_ENTRY_BYTES) error("ZIP entry exceeds the extraction size limit")
+                                        if (totalBytes > MAX_TOTAL_BYTES) error("ZIP archive exceeds the extraction size limit")
                                         stream.write(buffer, 0, count)
                                     }
                                 }
@@ -300,6 +300,7 @@ class ExtractZipTask(
     private class ExtractionCancelledException : RuntimeException()
 
     private companion object {
+        const val MAX_ENTRIES = 5_000
         const val MAX_ENTRY_BYTES = 134_217_728L
         const val MAX_TOTAL_BYTES = 536_870_912L
     }
