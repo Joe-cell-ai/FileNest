@@ -31,6 +31,8 @@ import androidx.compose.material.icons.rounded.ArrowOutward
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -165,9 +167,7 @@ fun ColumnScope.HomeTabContentView(tab: HomeTab) {
         enabledSections.forEach { section ->
             when (section.type) {
                 HomeSectionType.RECENT_FILES -> Unit
-                HomeSectionType.CATEGORIES -> HomeDashboardCard {
-                    CategoriesSection(tab = tab)
-                }
+                HomeSectionType.CATEGORIES -> CategoriesSection(tab = tab)
                 HomeSectionType.STORAGE -> HomeDashboardCard {
                     StorageSection(mainActivityManager = mainActivityManager)
                 }
@@ -351,54 +351,63 @@ private fun CategoriesSection(
     Text(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
-            .padding(top = 12.dp),
+            .padding(horizontal = 2.dp)
+            .padding(top = 4.dp, bottom = 8.dp),
         text = stringResource(R.string.categories),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+        style = MaterialTheme.typography.headlineSmall,
+        color = MaterialTheme.colorScheme.onBackground,
+        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
     )
 
     VerticalGrid(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp),
-        columns = SimpleGridCells.Fixed(3)
+        modifier = Modifier.fillMaxWidth(),
+        columns = SimpleGridCells.Fixed(2)
     ) {
-        tab.getMainCategories().forEach {
-            Column(
-                Modifier
-                    .padding(4.dp)
-                    .background(
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerLow
-                    )
-                    .border(
-                        width = 0.5.dp,
-                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        shape = RoundedCornerShape(16.dp)
-                    )
-                    .clickable { it.onClick() }
-                    .padding(8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+        tab.getMainCategories().forEach { category ->
+            val categoryStyle = when (category.name.lowercase()) {
+                "images" -> Color(0xFFFFF0E5) to Color(0xFFE88B43)
+                "videos" -> Color(0xFFFFE9EB) to Color(0xFFE45B68)
+                "audio" -> Color(0xFFF0EAFE) to Color(0xFF8C68D9)
+                "documents" -> Color(0xFFE6F1FF) to Color(0xFF1677E8)
+                "downloads" -> Color(0xFFE7F6EF) to Color(0xFF31996A)
+                "apks" -> Color(0xFFF0F2F5) to Color(0xFF657181)
+                else -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.primary
+            }
+            Card(
+                modifier = Modifier
+                    .padding(6.dp)
+                    .fillMaxWidth()
+                    .height(104.dp)
+                    .clickable(onClick = category.onClick),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
             ) {
-                Icon(
-                    modifier = Modifier
-                        .padding(6.dp)
-                        .background(
-                            MaterialTheme.colorScheme.primaryContainer,
-                            RoundedCornerShape(14.dp)
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(14.dp),
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .background(categoryStyle.first, RoundedCornerShape(12.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = category.icon,
+                            contentDescription = null,
+                            tint = categoryStyle.second
                         )
-                        .padding(10.dp),
-                    imageVector = it.icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    modifier = Modifier.basicMarquee(),
-                    text = it.name,
-                    maxLines = 1
-                )
+                    }
+                    Text(
+                        modifier = Modifier.basicMarquee(),
+                        text = category.name,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
+                    )
+                }
             }
         }
     }
