@@ -19,9 +19,9 @@ import com.raival.compose.file.explorer.App.Companion.globalClass
 import com.raival.compose.file.explorer.screen.preferences.constant.ThemePreference
 
 private val OnePlusLightColors = lightColorScheme(
-    primary = Color(0xFF536DFE),
+    primary = Color(0xFF1677E8),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFE8F1FF),
+    primaryContainer = Color(0xFFE6F1FF),
     onPrimaryContainer = Color(0xFF20242B),
     secondary = Color(0xFF00AFC4),
     onSecondary = Color.White,
@@ -31,21 +31,21 @@ private val OnePlusLightColors = lightColorScheme(
     onTertiary = Color.White,
     tertiaryContainer = Color(0xFFF1EBFF),
     onTertiaryContainer = Color(0xFF38245F),
-    background = Color(0xFFF3F6FA),
+    background = Color(0xFFF8FAFD),
     onBackground = Color(0xFF20242B),
     surface = Color(0xFFFFFFFF),
     onSurface = Color(0xFF20242B),
     surfaceVariant = Color(0xFFE7EAF0),
-    onSurfaceVariant = Color(0xFF657181),
+    onSurfaceVariant = Color(0xFF777F8A),
     outline = Color(0xFFB9C2CE),
-    outlineVariant = Color(0xFFDDE3EB),
+    outlineVariant = Color(0xFFE7ECF2),
     error = Color(0xFFBA1A1A)
 )
 
 private val OnePlusDarkColors = darkColorScheme(
-    primary = Color(0xFFB9D8FF),
+    primary = Color(0xFF7DB7FF),
     onPrimary = Color(0xFF102E55),
-    primaryContainer = Color(0xFF25466F),
+    primaryContainer = Color(0xFF193B63),
     onPrimaryContainer = Color(0xFFE8F1FF),
     secondary = Color(0xFF75DCE8),
     onSecondary = Color(0xFF00363D),
