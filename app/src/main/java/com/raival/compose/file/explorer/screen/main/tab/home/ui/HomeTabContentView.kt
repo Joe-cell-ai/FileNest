@@ -380,7 +380,7 @@ private fun CategoriesSection(
                     .fillMaxWidth()
                     .height(104.dp)
                     .clickable(onClick = category.onClick),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
             ) {
