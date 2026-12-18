@@ -63,8 +63,8 @@ data class FileContentIcon(
 private fun getContentIcon(content: ContentHolder): FileContentIcon {
     if (content.isFolder) return FileContentIcon(
         icon = Icons.Rounded.Folder,
-        backgroundColor = colorScheme.surfaceVariant,
-        iconColor = colorScheme.onSurfaceVariant
+        backgroundColor = Color(0xFFE6F1FF),
+        iconColor = Color(0xFF1677E8)
     )
 
     val extension = content.extension
