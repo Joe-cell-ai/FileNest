@@ -14,6 +14,7 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.FormatColorText
+import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Merge
@@ -56,6 +57,8 @@ import com.raival.compose.file.explorer.screen.main.tab.files.misc.FileMimeType.
 import com.raival.compose.file.explorer.screen.main.tab.files.task.ApksMergeTask
 import com.raival.compose.file.explorer.screen.main.tab.files.task.ApksMergeTaskParameters
 import com.raival.compose.file.explorer.screen.main.tab.files.task.CompressTask
+import com.raival.compose.file.explorer.screen.main.tab.files.task.ExtractZipTask
+import com.raival.compose.file.explorer.screen.main.tab.files.task.ExtractZipTaskParameters
 import com.raival.compose.file.explorer.screen.main.tab.files.task.CopyTask
 import com.raival.compose.file.explorer.screen.main.tab.files.ui.FileIcon
 import com.raival.compose.file.explorer.screen.main.tab.files.ui.ItemRow
@@ -311,6 +314,19 @@ fun FileOptionsMenuDialog(
                         )
                         tab.unselectAllFiles()
                     }
+                }
+            }
+
+            if (isSingleFile && targetContentHolder is LocalFileHolder &&
+                targetContentHolder.extension == "zip" && tab.activeFolder is LocalFileHolder
+            ) {
+                FileOption(Icons.Rounded.FolderOpen, stringResource(R.string.extract_here)) {
+                    onDismissRequest()
+                    globalClass.taskManager.addTaskAndRun(
+                        ExtractZipTask(targetContentHolder),
+                        ExtractZipTaskParameters(tab.activeFolder as LocalFileHolder)
+                    )
+                    tab.unselectAllFiles()
                 }
             }
 
