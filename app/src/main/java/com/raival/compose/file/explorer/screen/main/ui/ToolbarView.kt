@@ -66,15 +66,13 @@ import com.raival.compose.file.explorer.screen.main.tab.home.HomeTab
 import com.raival.compose.file.explorer.screen.preferences.PreferencesActivity
 
 @Composable
-private fun activeFilesTab(): FilesTab? = globalClass.mainActivityManager.getActiveTab() as? FilesTab
-
-@Composable
 fun Toolbar(
     title: String,
     subtitle: String,
     onToggleAppInfoDialog: (Boolean) -> Unit,
     hasNewUpdate: Boolean
 ) {
+    val currentFilesTab = globalClass.mainActivityManager.getActiveTab() as? FilesTab
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -117,8 +115,8 @@ fun Toolbar(
                 )
             }
         }
-        if (activeFilesTab() != null) {
-            IconButton(onClick = { activeFilesTab()?.toggleSearchPenal(true) }) {
+        if (currentFilesTab != null) {
+            IconButton(onClick = { currentFilesTab.toggleSearchPenal(true) }) {
                 Icon(imageVector = Icons.Rounded.Search, contentDescription = stringResource(R.string.search))
             }
         }
