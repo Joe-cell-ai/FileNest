@@ -279,13 +279,13 @@ private fun ColumnFileItem(
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .padding(horizontal = 10.dp, vertical = 6.dp)
+            .clip(RoundedCornerShape(24.dp))
             .background(
                 color = when {
                     isSelectedItem -> selectionHighlightColor
                     tab.highlightedFiles.contains(currentItemPath) -> highlightColor
-                    else -> colorScheme.surfaceContainerLowest
+                    else -> colorScheme.surface
                 }
             )
             .combinedClickable(
