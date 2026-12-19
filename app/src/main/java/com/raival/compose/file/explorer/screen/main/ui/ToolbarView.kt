@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DriveFileRenameOutline
 import androidx.compose.material.icons.rounded.EditAttributes
+import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Menu
@@ -64,6 +65,8 @@ import com.raival.compose.file.explorer.screen.main.tab.files.holder.LocalFileHo
 import com.raival.compose.file.explorer.screen.main.tab.files.holder.ZipFileHolder
 import com.raival.compose.file.explorer.screen.main.tab.files.task.CompressTask
 import com.raival.compose.file.explorer.screen.main.tab.files.task.CopyTask
+import com.raival.compose.file.explorer.screen.main.tab.files.task.ExtractZipTask
+import com.raival.compose.file.explorer.screen.main.tab.files.task.ExtractZipTaskParameters
 import com.raival.compose.file.explorer.screen.main.tab.home.HomeTab
 import com.raival.compose.file.explorer.screen.preferences.PreferencesActivity
 
@@ -254,6 +257,27 @@ fun MoreOptionsButton() {
                         Icon(imageVector = Icons.Rounded.SelectAll, contentDescription = null)
                     }
                 )
+
+                val selectedZip = selectedFiles.singleOrNull() as? LocalFileHolder
+                if (selectedZip != null &&
+                    selectedZip.extension.equals("zip", ignoreCase = true) &&
+                    filesTab.activeFolder is LocalFileHolder
+                ) {
+                    DropdownMenuItem(
+                        text = { Text("Extract here") },
+                        onClick = {
+                            globalClass.taskManager.addTaskAndRun(
+                                ExtractZipTask(selectedZip),
+                                ExtractZipTaskParameters(filesTab.activeFolder as LocalFileHolder)
+                            )
+                            filesTab.unselectAllFiles()
+                            showOptionsMenu = false
+                        },
+                        leadingIcon = {
+                            Icon(imageVector = Icons.Rounded.FolderOpen, contentDescription = null)
+                        }
+                    )
+                }
 
                 if (selectedFiles.isNotEmpty()) {
                     HorizontalDivider()
