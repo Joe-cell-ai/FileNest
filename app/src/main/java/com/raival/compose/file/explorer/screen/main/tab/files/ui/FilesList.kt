@@ -322,7 +322,7 @@ private fun ColumnFileItem(
             Space(size = 14.dp)
 
             Column(Modifier.weight(1f)) {
-                val fontSize = 20
+                val fontSize = getFileListFontSize(tab.activeFolder)
 
                 Text(
                     text = item.displayName,
@@ -657,9 +657,7 @@ private fun handleLongClick(
 
     tab.selectedFiles[currentItemPath] = item
 
-    if ((isFirstSelection && preferencesManager.showFileOptionMenuOnLongClick)
-        || !isNewSelection
-    ) {
+    if (isFirstSelection || !isNewSelection) {
         tab.toggleFileOptionsMenu(item)
     }
 
