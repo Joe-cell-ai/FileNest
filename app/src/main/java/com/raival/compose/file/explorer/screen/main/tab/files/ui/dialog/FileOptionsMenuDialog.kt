@@ -318,7 +318,7 @@ fun FileOptionsMenuDialog(
             }
 
             if (isSingleFile && targetContentHolder is LocalFileHolder &&
-                targetContentHolder.extension == "zip" && tab.activeFolder is LocalFileHolder
+                targetContentHolder.extension.equals("zip", ignoreCase = true) && tab.activeFolder is LocalFileHolder
             ) {
                 FileOption(Icons.Rounded.FolderOpen, stringResource(R.string.extract_here)) {
                     onDismissRequest()
