@@ -1,1 +1,1 @@
-full-featured and lightweight file managing app
+FileNest is a modern, lightweight file manager for Android.
