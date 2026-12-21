@@ -23,6 +23,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "File Explorer"
+rootProject.name = "FileNest"
 include(":app")
 include(":baselineprofile")
