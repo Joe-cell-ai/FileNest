@@ -279,7 +279,7 @@ private fun ColumnFileItem(
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 6.dp)
+            .padding(horizontal = 10.dp, vertical = 2.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(
                 color = when {
@@ -305,21 +305,21 @@ private fun ColumnFileItem(
                 }
             )
     ) {
-        Space(size = getFileListSpace(tab.activeFolder).dp)
+        Space(size = 2.dp)
 
         Row(
-            Modifier.heightIn(min = 104.dp).padding(horizontal = 16.dp, vertical = 14.dp),
+            Modifier.heightIn(min = 68.dp).padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             FileIcon(
                 item = item,
-                size = 48.dp,
+                size = 44.dp,
                 viewConfigs = viewConfigs,
                 onClick = { toggleSelection() },
                 onLongClick = { handleLongClick(tab, currentItemPath, item, index) }
             )
 
-            Space(size = 14.dp)
+            Space(size = 10.dp)
 
             Column(Modifier.weight(1f)) {
                 val fontSize = getFileListFontSize(tab.activeFolder)
@@ -355,7 +355,7 @@ private fun ColumnFileItem(
             }
         }
 
-        Space(size = 2.dp)
+        Space(size = 1.dp)
     }
 }
 
@@ -603,7 +603,7 @@ private fun FileDetails(
     Text(
         modifier = Modifier.alpha(0.7f),
         text = details,
-        fontSize = 15.sp,
+        fontSize = 12.sp,
         maxLines = 1,
         lineHeight = (fontSize + 2).sp,
         overflow = TextOverflow.Ellipsis,
