@@ -184,7 +184,7 @@ private fun FilesListContent(tab: FilesTab) {
 @Composable
 fun FilesListColumns(tab: FilesTab) {
     val context = LocalContext.current
-    val selectionHighlightColor = colorScheme.surfaceContainerHigh.copy(alpha = 1f)
+    val selectionHighlightColor = colorScheme.primaryContainer
     val highlightColor = colorScheme.primary.copy(alpha = 0.05f)
 
     LazyVerticalGrid(
@@ -218,7 +218,7 @@ fun FilesListColumns(tab: FilesTab) {
 @Composable
 fun FilesListGrid(tab: FilesTab) {
     val context = LocalContext.current
-    val selectionHighlightColor = colorScheme.surfaceContainerHigh.copy(alpha = 1f)
+    val selectionHighlightColor = colorScheme.primaryContainer
     val highlightColor = colorScheme.primary.copy(alpha = 0.05f)
 
     LazyVerticalGrid(
