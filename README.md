@@ -28,7 +28,7 @@
 ## 📱 Screenshots
 
 <div align="center">
-  <img src="assets/image1.png" width="22%" alt="Main Interface"/>
+  <img src="assets/image8.png" width="22%" alt="Main Interface"/>
   <img src="assets/image2.png" width="22%" alt="File Operations"/>
   <img src="assets/image3.png" width="22%" alt="Apps Extractor"/>
   <img src="assets/image4.png" width="22%" alt="Text Editor"/>
