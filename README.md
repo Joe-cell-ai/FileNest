@@ -5,9 +5,9 @@
 
 <div align="center">
 
-<img src="assets/app_icon.png" width="120" alt="Prism File Explorer Logo"/>
+<img src="assets/app_icon.png" width="120" alt="FileNest Logo"/>
 
-# Prism File Explorer
+# FileNest
 
 [![Platform](https://img.shields.io/badge/Platform-Android-brightgreen.svg?logo=android)](https://www.android.com/)
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
@@ -15,7 +15,7 @@
 [![APK Downloads](https://img.shields.io/github/downloads/Raival-e/Prism-File-Explorer/total.svg?label=APK%20Downloads)](https://github.com/Raival-e/Prism-File-Explorer/releases)
 [![Stars](https://img.shields.io/github/stars/Raival-e/Prism-File-Explorer?style=flat&logo=github)](https://github.com/Raival-e/Prism-File-Explorer/stargazers)
 [![Forks](https://img.shields.io/github/forks/Raival-e/Prism-File-Explorer?style=flat&logo=github)](https://github.com/Raival-e/Prism-File-Explorer/network/members)
-[<img src="https://shields.rbtlog.dev/simple/com.raival.compose.file.explorer" alt="RB shield">](https://shields.rbtlog.dev/com.raival.compose.file.explorer)
+[<img src="https://shields.rbtlog.dev/simple/com.joecellai.filenest.explorer" alt="RB shield">](https://shields.rbtlog.dev/com.joecellai.filenest.explorer)
 
 **A modern, feature-rich, and lightweight file manager for Android, built entirely with Kotlin and Jetpack Compose.**
 
@@ -95,9 +95,9 @@
 | Platform            | Link                                                                                                                                                                                                                                                                                                                                                                        |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **GitHub Releases** | [![GitHub](https://img.shields.io/badge/GitHub-Download-black?style=for-the-badge&logo=github)](https://github.com/Raival-e/Prism-File-Explorer/releases)                                                                                                                                                                                                                   |
-| **IzzyOnDroid**     | [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Download-green?style=for-the-badge)](https://apt.izzysoft.de/fdroid/index/apk/com.raival.compose.file.explorer)                                                                                                                                                                                                    |
-| **Obtainium**       | [![Obtainium](https://img.shields.io/badge/Obtainium-Download-blue?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.raival.compose.file.explorer%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FRaival-e%2FPrism-File-Explorer%22%2C%22author%22%3A%22Raival-e%22%2C%22name%22%3A%22File%20Explorer%20Compose%22%7D) |
-| **OpenApk**         | [![OpenApk](https://img.shields.io/badge/OpenApk-Download-purple?style=for-the-badge)](https://www.openapk.net/file-explorer/com.raival.compose.file.explorer/)                                                                                                                                                                                                             |
+| **IzzyOnDroid**     | [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Download-green?style=for-the-badge)](https://apt.izzysoft.de/fdroid/index/apk/com.joecellai.filenest.explorer)                                                                                                                                                                                                    |
+| **Obtainium**       | [![Obtainium](https://img.shields.io/badge/Obtainium-Download-blue?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.joecellai.filenest.explorer%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FRaival-e%2FPrism-File-Explorer%22%2C%22author%22%3A%22Raival-e%22%2C%22name%22%3A%22File%20Explorer%20Compose%22%7D) |
+| **OpenApk**         | [![OpenApk](https://img.shields.io/badge/OpenApk-Download-purple?style=for-the-badge)](https://www.openapk.net/file-explorer/com.joecellai.filenest.explorer/)                                                                                                                                                                                                             |
 
 ### 📋 System Requirements
 
@@ -131,7 +131,7 @@
 1. **Clone the repository**:
    ```bash
    git clone https://github.com/Raival-e/Prism-File-Explorer.git
-   cd Prism-File-Explorer
+   cd FileNest
    ```
 
 2. **Build the project**:
@@ -169,7 +169,7 @@
 
 ## ☕ Support the Project
 
-If you find **Prism File Explorer** useful and would like to support its development, consider
+If you find **FileNest** useful and would like to support its development, consider
 buying me a coffee! Your support helps me maintain and improve this project.
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/RaivalR)
@@ -183,7 +183,7 @@ buying me a coffee! Your support helps me maintain and improve this project.
 This project is licensed under the **GNU General Public License v3.0**.
 
 ```
-Prism File Explorer - A modern Android file manager
+FileNest - A modern Android file manager
 Copyright (C) 2024 Raival-e
 
 This program is free software: you can redistribute it and/or modify
