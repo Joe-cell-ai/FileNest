@@ -63,7 +63,7 @@ data class FileContentIcon(
 private fun getContentIcon(content: ContentHolder): FileContentIcon {
     if (content.isFolder) return FileContentIcon(
         icon = Icons.Rounded.Folder,
-        backgroundColor = Color(0xFFE6F1FF),
+        backgroundColor = Color.Transparent,
         iconColor = Color(0xFF1677E8)
     )
 
