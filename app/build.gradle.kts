@@ -17,10 +17,10 @@ android {
         versionName = "1.0.0"
     }
 
-    val releaseStorePath = System.getenv("ANDROID_KEYSTORE_PATH")
-    val releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-    val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
-    val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+    val releaseStorePath = System.getenv("FILENEST_KEYSTORE_PATH")
+    val releaseStorePassword = System.getenv("FILENEST_KEYSTORE_PASSWORD")
+    val releaseKeyAlias = System.getenv("FILENEST_KEY_ALIAS")
+    val releaseKeyPassword = System.getenv("FILENEST_KEY_PASSWORD")
     val hasReleaseSigning = !releaseStorePath.isNullOrBlank() &&
         !releaseStorePassword.isNullOrBlank() &&
         !releaseKeyAlias.isNullOrBlank() &&
