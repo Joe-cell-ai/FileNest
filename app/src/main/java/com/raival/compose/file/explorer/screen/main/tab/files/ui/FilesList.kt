@@ -344,6 +344,15 @@ private fun ColumnFileItem(
                     isHighlighted = tab.highlightedFiles.contains(currentItemPath)
                 )
             }
+
+            if (isSelectedItem) {
+                Icon(
+                    imageVector = Icons.Rounded.CheckCircle,
+                    tint = colorScheme.primary,
+                    contentDescription = "Selected",
+                    modifier = Modifier.size(26.dp)
+                )
+            }
         }
 
         Space(size = 2.dp)
@@ -657,9 +666,7 @@ private fun handleLongClick(
 
     tab.selectedFiles[currentItemPath] = item
 
-    if (isFirstSelection || !isNewSelection) {
-        tab.toggleFileOptionsMenu(item)
-    }
+    // Long-press only selects the item. All actions are available from the toolbar overflow menu.
 
     if (isNewSelection) {
         if (tab.lastSelectedFileIndex >= 0) {
