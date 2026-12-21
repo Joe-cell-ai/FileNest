@@ -44,31 +44,31 @@ jobs:
 
       - name: Validate and install persistent release signing key
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          FILENEST_KEYSTORE_BASE64: ${{ secrets.FILENEST_KEYSTORE_BASE64 }}
+          FILENEST_KEYSTORE_PASSWORD: ${{ secrets.FILENEST_KEYSTORE_PASSWORD }}
+          FILENEST_KEY_ALIAS: ${{ secrets.FILENEST_KEY_ALIAS }}
+          FILENEST_KEY_PASSWORD: ${{ secrets.FILENEST_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+          for name in FILENEST_KEYSTORE_BASE64 FILENEST_KEYSTORE_PASSWORD FILENEST_KEY_ALIAS FILENEST_KEY_PASSWORD; do
             if [ -z "${!name}" ]; then
               echo "::error::Missing GitHub Actions secret: $name. Configure all four Android signing secrets before building an update-compatible APK."
               exit 1
             fi
           done
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/filenest-release.jks"
+          echo "$FILENEST_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/filenest-release.jks"
           test -s "$RUNNER_TEMP/filenest-release.jks"
-          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/filenest-release.jks" >> "$GITHUB_ENV"
+          echo "FILENEST_KEYSTORE_PATH=$RUNNER_TEMP/filenest-release.jks" >> "$GITHUB_ENV"
 
       - name: Grant execute permission
         run: chmod +x gradlew
 
       - name: Build signed release APK
         env:
-          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/filenest-release.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          FILENEST_KEYSTORE_PATH: ${{ runner.temp }}/filenest-release.jks
+          FILENEST_KEYSTORE_PASSWORD: ${{ secrets.FILENEST_KEYSTORE_PASSWORD }}
+          FILENEST_KEY_ALIAS: ${{ secrets.FILENEST_KEY_ALIAS }}
+          FILENEST_KEY_PASSWORD: ${{ secrets.FILENEST_KEY_PASSWORD }}
         run: ./gradlew --no-daemon clean assembleRelease
 
       - name: Verify APK signature and package metadata
