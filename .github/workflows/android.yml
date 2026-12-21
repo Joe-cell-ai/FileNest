@@ -56,16 +56,16 @@ jobs:
               exit 1
             fi
           done
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/prism-release.jks"
-          test -s "$RUNNER_TEMP/prism-release.jks"
-          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/prism-release.jks" >> "$GITHUB_ENV"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/filenest-release.jks"
+          test -s "$RUNNER_TEMP/filenest-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/filenest-release.jks" >> "$GITHUB_ENV"
 
       - name: Grant execute permission
         run: chmod +x gradlew
 
       - name: Build signed release APK
         env:
-          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/prism-release.jks
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/filenest-release.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -82,7 +82,7 @@ jobs:
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: prism-file-explorer-release
+          name: filenest-release
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 90
